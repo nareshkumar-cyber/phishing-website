@@ -1,0 +1,16 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# CatBoost output
+catboost_info/
+
+# Large model files (>100MB cannot be pushed to GitHub without Git LFS)
+website_model.pkl
+
+# Virtual environment / IDE
+.venv/
+venv/
+.vscode/
+.idea/

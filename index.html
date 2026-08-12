@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - URL Safety & Phishing Detector</title>
+    <meta name="description" content="Instant client-side URL safety analyzer and phishing link detector.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>PhishGuard</h1>
+                    <span class="badge-tag">AI URL Safety Analyzer</span>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span> Real-time Protection
+            </div>
+        </header>
+
+        <!-- URL SCANNER VIEW -->
+        <div id="scannerView" class="view-section">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h2 class="hero-title">Check Any URL for <span class="gradient-text">Phishing & Security Threats</span></h2>
+                <p class="hero-subtitle">Instantly analyze suspicious links, structural domain anomalies, and URL security indicators before clicking.</p>
+
+                <!-- URL Scanner Form -->
+                <div class="scanner-card glass-panel">
+                    <form id="urlForm" autocomplete="off">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-link input-icon"></i>
+                            <input type="text" id="urlInput" placeholder="Paste or type URL to check (e.g. https://example.com/login)" required>
+                            <button type="button" id="pasteBtn" class="btn-secondary" title="Paste from clipboard">
+                                <i class="fa-regular fa-clipboard"></i> Paste
+                            </button>
+                        </div>
+                        <button type="submit" id="analyzeBtn" class="btn-primary">
+                            <i class="fa-solid fa-bolt"></i> Analyze URL
+                        </button>
+                    </form>
+
+                    <!-- Quick Presets -->
+                    <div class="presets-wrapper">
+                        <span class="presets-label">Try sample links:</span>
+                        <div class="preset-pills">
+                            <button class="preset-pill safe" data-url="https://google.com">
+                                <i class="fa-solid fa-circle-check"></i> Safe Site
+                            </button>
+                            <button class="preset-pill suspicious" data-url="http://192.168.1.105/bank-verification/login.php">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Raw IP Link
+                            </button>
+                            <button class="preset-pill danger" data-url="http://paypal-security-update.claim-bonus.xyz@bit.ly/auth">
+                                <i class="fa-solid fa-skull-crossbones"></i> Phishing Pattern
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scanning State Overlay (Hidden by default) -->
+            <div id="scanningState" class="scanning-card glass-panel hidden">
+                <div class="radar-spinner">
+                    <div class="radar-line"></div>
+                </div>
+                <h3 class="scanning-text">Analyzing URL Structure & Security Indicators...</h3>
+                <div class="scan-progress-bar">
+                    <div class="scan-progress-fill" id="scanProgress"></div>
+                </div>
+                <p class="scan-step-text" id="scanStepText">Extracting domain heuristics...</p>
+            </div>
+
+            <!-- Results Dashboard (Hidden by default) -->
+            <main id="resultsDashboard" class="results-dashboard hidden">
+                <!-- Verdict Hero Banner -->
+                <div class="verdict-banner glass-panel" id="verdictBanner">
+                    <div class="verdict-header">
+                        <div class="verdict-badge" id="verdictBadge">
+                            <i id="verdictIcon" class="fa-solid fa-shield-check"></i>
+                            <span id="verdictText">VERIFIED SAFE</span>
+                        </div>
+                        <span class="analyzed-timestamp" id="analyzedTime">Just now</span>
+                    </div>
+
+                    <div class="verdict-body">
+                        <div class="gauge-container">
+                            <svg class="gauge-svg" viewBox="0 0 160 160">
+                                <circle class="gauge-bg" cx="80" cy="80" r="70"></circle>
+                                <circle class="gauge-fill" id="gaugeFill" cx="80" cy="80" r="70"></circle>
+                            </svg>
+                            <div class="gauge-content">
+                                <span class="gauge-score" id="scoreValue">95</span>
+                                <span class="gauge-unit">/100</span>
+                                <span class="gauge-label">Safety Score</span>
+                            </div>
+                        </div>
+
+                        <div class="verdict-details">
+                            <h3 class="verdict-title" id="verdictTitle">Low Phishing Risk Detected</h3>
+                            <p class="verdict-description" id="verdictDesc">This URL exhibits standard legitimate domain structure, secure HTTPS encryption, and no known malicious redirection patterns.</p>
+                            
+                            <div class="url-meta-box">
+                                <span class="meta-label">Analyzed Target:</span>
+                                <div class="url-display" id="targetUrlDisplay">https://example.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Metrics Breakdown Grid -->
+                <div class="metrics-section">
+                    <h3 class="section-title"><i class="fa-solid fa-list-check"></i> Feature Inspection Breakdown</h3>
+                    <div class="metrics-grid" id="metricsGrid">
+                        <!-- Metric Cards inserted dynamically by JS -->
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p><i class="fa-solid fa-shield-cat"></i> PhishGuard URL Safety Tool &bull; Powered by Heuristic & Machine Learning Analysis</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
